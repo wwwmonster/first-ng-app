@@ -1,16 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],
   template: `
-    <h1>Welcome to {{title}}!</h1>
+    <h1>Welcome to {{title()}}!</h1>
+    <p>Please navigate using the links above.</p> 
+  
 
     <router-outlet />
   `,
-  styles: [],
+  styles: [`p { background-color: blue; } h1 { background-color: red; }`],
 })
 export class App {
-  protected title = 'first-ng-app';
+  protected title = signal('first-ng-app');
 }
